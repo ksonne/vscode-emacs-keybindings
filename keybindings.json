@@ -1,0 +1,149 @@
+/* 
+ * Emacs emulation keybindings for Visual Studio Code.
+ */
+
+[
+    // text navigation
+    { "key": "ctrl+f", "command": "cursorRight"},
+    { "key": "ctrl+b", "command": "cursorLeft"},
+    { "key": "ctrl+n", "command": "cursorDown"},
+    { "key": "ctrl+p", "command": "cursorUp"},
+    { "key": "ctrl+a", "command": "cursorHome"},
+    { "key": "ctrl+e", "command": "cursorEnd"},
+
+    // indentation
+    { "key": "tab", "command": "editor.action.reindentselectedlines", "when": "editorFocus && !editorReadonly"},
+
+    // list navigation
+    { "key": "ctrl+p", "command": "list.focusUp", "when": "listFocus"},
+    { "key": "ctrl+n", "command": "list.focusDown", "when": "listFocus"},
+    { "key": "ctrl+f", "command": "list.expand", "when": "listFocus"},
+    { "key": "ctrl+b", "command": "list.collapse", "when": "listFocus"},
+
+    // quick input navigation
+    { "key": "ctrl+p", "command": "quickInput.previous", "when": "inQuickInput"},
+    { "key": "ctrl+n", "command": "quickInput.next", "when": "inQuickInput"},
+    { "key": "ctrl+g", "command": "workbench.action.closeQuickOpen"},
+
+    // sidebar
+    { "key": "shift+=", "command": "explorer.newFolder", "when": "view.workbench.explorer.fileView.visible && !editorFocus"},
+
+    // suggestions
+    { "key": "ctrl+n", "command": "selectNextSuggestion", "when": "suggestWidgetVisible"},
+    { "key": "ctrl+p", "command": "selectPrevSuggestion", "when": "suggestWidgetVisible"},
+    { "key": "ctrl+g", "command": "hideSuggestWidget", "when": "suggestWidgetVisible"},
+    
+    // word navigation
+    { "key": "alt+f", "command": "cursorWordRight"},
+    { "key": "alt+b", "command": "cursorWordLeft"},
+
+    // navigate buffern
+    { "key": "shift+alt+,", "command": "cursorTop"},
+    { "key": "shift+alt+.", "command": "cursorBottom"},
+    { "key": "ctrl+v", "command": "cursorPageDown"},
+    { "key": "alt+v", "command": "cursorPageUp"},
+    { "key": "alt+g g", "command": "workbench.action.gotoLine"},
+    { "key": "alt+g alt+g", "command": "workbench.action.gotoLine"},
+    
+    // selection / copy / paste / cut 
+    { "key": "ctrl+w", "command": "runCommands", "args": {
+        "commands": [
+            {
+                "command": "editor.action.clipboardCutAction"
+            },
+            {
+                "command": "cut"
+            },
+            {
+                "command": "cancelSelection",
+                "when": "selectionAnchorSet"
+            },
+            {
+                "command": "editor.action.cancelSelectionAnchor",
+                "when": "selectionAnchorSet"
+            }
+        ]
+    }},
+    { "key": "alt+w", "command": "runCommands", "args": {
+        "commands": [
+            {
+                "command": "editor.action.clipboardCopyAction"
+            },
+            {
+                "command": "cancelSelection",
+                "when": "selectionAnchorSet"
+            },
+            {
+                "command": "editor.action.cancelSelectionAnchor",
+                "when": "selectionAnchorSet"
+            }
+        ]
+    }},
+    { "key": "ctrl+y", "command": "editor.action.clipboardPasteAction"},
+    { "key": "ctrl+x h", "command": "editor.action.selectAll"},
+    { "key": "ctrl+space", "command": "editor.action.setSelectionAnchor"},
+    { "key": "ctrl+g", "command": "runCommands", "args": {"commands": ["editor.action.cancelSelectionAnchor", "cancelSelection"]}, "when": "selectionAnchorSet"},
+    { "key": "ctrl+n", "command": "cursorDownSelect", "when": "selectionAnchorSet"},
+    { "key": "ctrl+p", "command": "cursorUpSelect", "when": "selectionAnchorSet"},
+    { "key": "ctrl+f", "command": "cursorRightSelect", "when": "selectionAnchorSet"},
+    { "key": "ctrl+b", "command": "cursorLeftSelect", "when": "selectionAnchorSet"},
+    { "key": "ctrl+a", "command": "cursorHomeSelect", "when": "selectionAnchorSet"},
+    { "key": "ctrl+e", "command": "cursorEndSelect", "when": "selectionAnchorSet"},
+    
+    // undo / redo
+    { "key": "ctrl+/", "command": "undo"},
+    { "key": "alt+/", "command": "redo"},
+
+    // file actions
+    { "key": "ctrl+x ctrl+s", "command": "workbench.action.files.save"},
+    { "key": "ctrl+x ctrl+q", "command": "workbench.action.files.toggleActiveEditorReadonlyInSession"},
+    { "key": "ctrl+x s", "command": "saveAll"},
+    { "key": "ctrl+x ctrl+w", "command": "workbench.action.files.saveAs"},
+    { "key": "ctrl+x d", "command": "workbench.action.files.openFileFolder"},
+
+    // kill commands
+    { "key": "ctrl+k", "command": "deleteAllRight"},
+    { "key": "ctrl+d", "command": "deleteRight"},
+    { "key": "alt+d", "command": "deleteWordRight"},
+
+    // insert line above
+    { "key": "ctrl+o", "command": "editor.action.insertLineBefore"},
+    { "key": "ctrl+j", "command": "runCommands", "args": {"commands": ["editor.action.insertLineBefore", "cursorDown"]}},
+
+    // mini buffer emulations / quick actions
+    { "key": "alt+x", "command": "workbench.action.showCommands"},
+    { "key": "ctrl+x ctrl+f", "command": "workbench.action.files.newFile"},
+    { "key": "ctrl+x b", "command": "workbench.action.quickOpen"},
+
+    // search / replace
+    { "key": "ctrl+s", "command": "actions.find"},
+    { "key": "ctrl+s", "command": "editor.action.nextMatchFindAction", "when": "findInputFocussed"},
+    { "key": "ctrl+r", "command": "editor.action.previousMatchFindAction", "when": "findInputFocussed"},
+    { "key": "alt+shift+5", "command": "editor.action.startFindReplaceAction"},
+    { "key": "ctrl+g", "command": "closeFindWidget", "when": "findWidgetVisible"},
+
+    // editor split and actions
+    { "key": "ctrl+x 1", "command": "workbench.action.closeEditorsInOtherGroups"},
+    { "key": "ctrl+x 2", "command": "workbench.action.splitEditorDown"},
+    { "key": "ctrl+x 3", "command": "workbench.action.splitEditorRight"},
+    { "key": "ctrl+x o", "command": "workbench.action.focusNextGroup"},
+    { "key": "ctrl+x t o", "command": "workbench.action.nextEditor"},
+    { "key": "ctrl+x t 0", "command": "workbench.action.closeActiveEditor"},
+    { "key": "ctrl+x t 1", "command": "workbench.action.closeOtherEditors"},
+    { "key": "ctrl+x t 2", "command": "openEditors.newUntitledFile"},
+    { "key": "ctrl+x k", "command": "workbench.action.closeActiveEditor"},
+
+    // sidebars etc
+    { "key": "ctrl+x ctrl+d", "command": "workbench.view.explorer"},
+
+    // source control
+    { "key": "ctrl+x v d", "command": "workbench.view.scm"},
+    { "key": "ctrl+x v g", "command": "git.blame.toggleEditorDecoration"},
+
+    // code navigation
+    { "key": "alt+.", "command": "editor.action.revealDefinition"},
+    { "key": "alt+,", "command": "workbench.action.navigateBack"},
+        
+    // quit
+    { "key": "ctrl+x ctrl+c", "command": "workbench.action.quit"}
+]
